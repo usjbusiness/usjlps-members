@@ -5,6 +5,7 @@ import { rankOf, useLiveNow, useMe } from '@/lib/api'
 import { supabase } from '@/lib/supabase'
 import { Avatar, Icon, Medal } from './ui'
 import { Tour, startTour } from './Tour'
+import { SpringPollInvite } from './SpringPollInvite'
 
 export const MAIN = [
   { to: '/', label: 'Home', icon: 'home', end: true },
@@ -50,6 +51,7 @@ export function Shell() {
   const live = useLiveNow().data
   const loc = useLocation()
   const [sheet, setSheet] = useState(false)
+  const [tourBusy, setTourBusy] = useState(true)
   const [theme, setTheme] = useState(() => localStorage.getItem('lps-theme') === 'light' ? 'light' : 'dark')
   useEffect(() => { document.documentElement.dataset.theme = theme; localStorage.setItem('lps-theme', theme) }, [theme])
   useEffect(() => { setSheet(false); window.scrollTo(0, 0) }, [loc.pathname])
@@ -95,7 +97,8 @@ export function Shell() {
         <button className={moreActive || sheet ? 'active' : ''} onClick={() => setSheet(true)}><span className="tab-ic"><Icon name="more" size={22} /></span>More</button>
       </nav>
 
-      {me && <Tour userId={me.member?.id ?? me.board?.id ?? 'me'} firstName={name.split(' ')[0]} setSheet={setSheet} />}
+      {me && <Tour userId={me.member?.id ?? me.board?.id ?? 'me'} firstName={name.split(' ')[0]} setSheet={setSheet} onActiveChange={setTourBusy} />}
+      {me && <SpringPollInvite key={me.member?.id ?? me.board?.id ?? 'me'} userId={me.member?.id ?? me.board?.id ?? 'me'} tourBusy={tourBusy} />}
 
       {sheet && (
         <div className="sheet-wrap" onClick={() => setSheet(false)}>

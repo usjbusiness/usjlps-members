@@ -10,7 +10,7 @@ const pct = (n: number, t: number) => (t ? Math.round((n / t) * 100) : 0)
 /** One poll: answer it, then see the live results. */
 export function PollCard({ poll, compact }: { poll: Poll; compact?: boolean }) {
   const qc = useQueryClient(); const toast = useToast()
-  const voted = !!poll.my_choices && (poll.my_choices.length > 0 || !!poll.my_other)
+  const voted = !!(poll.my_choices?.length || poll.my_other)
   const [editing, setEditing] = useState(!voted && poll.is_open)
   const [pick, setPick] = useState<number[]>(poll.my_choices ?? [])
   const [other, setOther] = useState(poll.my_other ?? '')
@@ -35,7 +35,7 @@ export function PollCard({ poll, compact }: { poll: Poll; compact?: boolean }) {
     <div className={`poll${compact ? ' is-compact' : ''}`}>
       <p className="poll-q">{poll.question}</p>
       {poll.details && <p className="muted small">{poll.details}</p>}
-      <p className="poll-meta">{poll.is_open ? <><i className="dot-on" />Open</> : 'Closed'} · {poll.multi ? 'Pick all that apply' : 'Pick one'} · {poll.voters} answer{poll.voters === 1 ? '' : 's'}{poll.closes_at ? ` · ${poll.is_open ? 'closes' : 'closed'} ${fmtDate(poll.closes_at)}` : ''}</p>
+      <p className="poll-meta">{poll.is_open ? <><i className="dot-on" />Open</> : 'Closed'} · {poll.multi ? 'Pick all that apply' : 'Pick one'}{poll.closes_at ? ` · ${poll.is_open ? 'closes' : 'closed'} ${fmtDate(poll.closes_at)}` : ''}</p>
       {editing ? <>
         <div className="poll-opts" role={poll.multi ? 'group' : 'radiogroup'}>
           {poll.options.map((o, k) => {

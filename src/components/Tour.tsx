@@ -36,7 +36,7 @@ function visible(sel: string) {
   return [...document.querySelectorAll<HTMLElement>(sel)].find((el) => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(el).visibility !== 'hidden' }) ?? null
 }
 
-export function Tour({ userId, firstName, setSheet }: { userId: string; firstName: string; setSheet: (v: boolean) => void }) {
+export function Tour({ userId, firstName, setSheet, onActiveChange }: { userId: string; firstName: string; setSheet: (v: boolean) => void; onActiveChange: (v: boolean) => void }) {
   const [i, setI] = useState<number | null>(null)
   const [rect, setRect] = useState<DOMRect | null>(null)
   const [vw, setVw] = useState(window.innerWidth)
@@ -46,16 +46,19 @@ export function Tour({ userId, firstName, setSheet }: { userId: string; firstNam
 
   useEffect(() => {
     let t = 0
-    try { if (!localStorage.getItem(doneKey(userId))) t = window.setTimeout(() => setI(0), 900) } catch { /* private mode */ }
-    const open = () => setI(0)
+    try {
+      if (!localStorage.getItem(doneKey(userId))) { onActiveChange(true); t = window.setTimeout(() => setI(0), 900) }
+      else onActiveChange(false)
+    } catch { onActiveChange(false) /* private mode */ }
+    const open = () => { onActiveChange(true); setI(0) }
     window.addEventListener(TOUR_EVENT, open)
     return () => { window.clearTimeout(t); window.removeEventListener(TOUR_EVENT, open) }
-  }, [userId])
+  }, [userId, onActiveChange])
 
   const finish = useCallback(() => {
     try { localStorage.setItem(doneKey(userId), new Date().toISOString()) } catch { /* ignore */ }
-    setI(null); setRect(null); setSheet(false)
-  }, [userId, setSheet])
+    setI(null); setRect(null); setSheet(false); onActiveChange(false)
+  }, [userId, setSheet, onActiveChange])
 
   // Find (and on phones, reveal) the menu item for this step, then keep its position fresh.
   useLayoutEffect(() => {

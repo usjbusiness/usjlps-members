@@ -1,0 +1,23 @@
+.spring-invite {
+  width: min(480px, calc(100% - 32px));
+  max-height: calc(100dvh - 32px);
+  padding: 0;
+  border: 1px solid var(--line2);
+  border-radius: 16px;
+  color: var(--text);
+  background: var(--ink2);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, .45);
+  overflow-y: auto;
+}
+.spring-invite::backdrop { background: rgba(0, 0, 0, .7); }
+.spring-invite-content { padding: 32px; }
+.spring-invite-kicker { color: var(--gold2); font: 600 11px/1.4 var(--sans); letter-spacing: .15em; text-transform: uppercase; }
+.spring-invite h2 { margin: 14px 0 12px; font-size: 32px; }
+.spring-invite p { color: var(--mute); font-size: 15px; line-height: 1.6; }
+.spring-invite-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.spring-invite-actions .btn { min-height: 46px; }
+@media (max-width: 480px) {
+  .spring-invite-content { padding: 24px; }
+  .spring-invite h2 { font-size: 28px; }
+  .spring-invite-actions .btn { width: 100%; }
+}
