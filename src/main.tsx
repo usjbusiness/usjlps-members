@@ -15,6 +15,7 @@ import { AuthProvider, useAuth } from '@/lib/auth'
 import { useMe } from '@/lib/api'
 import { ErrorBox, ToastProvider } from '@/components/ui'
 import { Shell } from '@/components/Shell'
+import { Snowfall } from '@/components/Snowfall'
 import { Login } from '@/pages/Login'
 import { ResetPassword } from '@/pages/ResetPassword'
 import { WeeklyPlanner } from '@/pages/WeeklyPlanner'
@@ -66,6 +67,7 @@ createRoot(document.getElementById('root')!).render(
       <BrowserRouter>
         <AuthProvider>
           <ToastProvider>
+            <Snowfall />
             <Routes>
               <Route path="reset-password" element={<ResetPassword />} />
               <Route path="u/:slug" element={<PublicPage />} />
