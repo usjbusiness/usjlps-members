@@ -1,0 +1,25 @@
+/* Temporary holiday backdrop. Remove the import and background element in Home.tsx to disable. */
+.home { position: relative; isolation: isolate; }
+.home-holiday-background {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(rgba(5, 8, 6, .70), rgba(5, 8, 6, .70)), url('/img/holiday-room-mobile.webp') center center / cover no-repeat;
+}
+@media (min-width: 700px) {
+  .home-holiday-background { background-image: linear-gradient(rgba(5, 8, 6, .70), rgba(5, 8, 6, .70)), url('/img/holiday-room-desktop.webp'); }
+}
+@media (min-width: 1000px) {
+  .home-holiday-background { left: var(--side); }
+}
+html:not([data-theme='light']) .home .hero {
+  background: radial-gradient(600px 300px at 0% 0%, rgba(18, 63, 49, .4), transparent 70%), linear-gradient(rgba(12, 12, 12, .84), rgba(12, 12, 12, .84));
+}
+html[data-theme='light'] .home-holiday-background {
+  background-image: linear-gradient(rgba(246, 245, 237, .90), rgba(246, 245, 237, .90)), url('/img/holiday-room-mobile.webp');
+}
+@media (min-width: 700px) {
+  html[data-theme='light'] .home-holiday-background { background-image: linear-gradient(rgba(246, 245, 237, .90), rgba(246, 245, 237, .90)), url('/img/holiday-room-desktop.webp'); }
+}
+@media print { .home-holiday-background { display: none; } }

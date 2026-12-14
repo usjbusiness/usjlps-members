@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import './HomeHoliday.css'
 import { HomeEvents } from '@/components/HomeEvents'
 import { Link } from 'react-router-dom'
 import { isOnline, rankOf, useDirectory, useEvents, useLiveNow, useMe, usePolls, usePosts, type Me } from '@/lib/api'
@@ -102,6 +103,7 @@ export function Home() {
 
   return (
     <div className="page home">
+      <div className="home-holiday-background" aria-hidden="true" />
       <section className="hero">
         <Net className="hero-net" density={.7} />
         <div className="hero-txt">
